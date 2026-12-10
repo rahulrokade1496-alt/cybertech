@@ -4,7 +4,7 @@ A lightweight quote calculator for field-service businesses.
 
 ## Run locally
 
-Open `dist/index.html` in a browser.
+Open `index.html` in a browser.
 
 ## Formula
 
