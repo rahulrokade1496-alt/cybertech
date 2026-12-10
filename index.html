@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-IN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Service Margin | Field service quote calculator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4ee;color:#152c26;font:1rem/1.5 'DM Sans',system-ui,sans-serif}header,main,footer{max-width:1100px;margin:auto;padding:22px clamp(18px,5vw,60px)}header{border-bottom:1px solid #bec9bf;display:flex;align-items:center;gap:12px;font-weight:800}.logo{background:#20483b;color:#d7f77d;padding:3px 10px;border-radius:7px;font-size:1.45rem}h1{font:600 clamp(2.5rem,6vw,4.6rem)/1.03 Georgia,serif;letter-spacing:-.055em;margin:32px 0 16px}p{max-width:58ch}section{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin:30px 0}.card,aside{border-radius:18px;padding:clamp(22px,4vw,40px)}.card{background:white;border:1px solid #d1dacd}aside{background:#173d33;color:white}h2{margin:0 0 22px;font-size:1.25rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:19px}label{font-weight:600;font-size:.92rem}input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #aab8ac;border-radius:7px;font:inherit}output{display:block;color:#d9f690;font-size:clamp(2rem,5vw,3.4rem);font-weight:650;overflow-wrap:anywhere}.line{display:flex;justify-content:space-between;border-top:1px solid #527065;padding:12px 0;gap:10px}.line b{overflow-wrap:anywhere}details{padding:16px 0;border-bottom:1px solid #bdc8bb}summary{cursor:pointer;font-weight:650}footer{color:#53665b}@media(max-width:700px){section{grid-template-columns:1fr}.fields{gap:14px}}@media(max-width:390px){.fields{grid-template-columns:1fr}}
+</style><header><span class="logo" aria-hidden="true">∕∕</span> Service Margin</header><main><h1>Price your next<br>service visit.</h1><p>Turn labour, parts and travel into a customer quote that covers your costs and target margin.</p><section><div class="card"><h2>Job details</h2><div class="fields">
+<label>Labour hours<input id="hours" type="number" min="0" step="any" value="3"></label><label>Hourly cost (₹)<input id="rate" type="number" min="0" step="any" value="500"></label><label>Parts cost (₹)<input id="parts" type="number" min="0" step="any" value="1200"></label><label>Travel cost (₹)<input id="travel" type="number" min="0" step="any" value="300"></label><label>Target margin (%)<input id="margin" type="number" min="0" max="99.99" step="any" value="25"></label></div></div><aside aria-live="polite"><h2>Suggested quote</h2><output id="quote"></output><p id="note"></p><div class="line">Job cost <b id="cost"></b></div><div class="line">Gross profit <b id="profit"></b></div></aside></section><details><summary>How is my quote calculated?</summary><p>Multiply hours by hourly cost, then add parts and travel. Divide that total by one minus the target margin as a decimal. For a ₹3,000 job at a 25% margin, the quote is ₹4,000 and gross profit is ₹1,000. Include any overhead you want to recover in your hourly cost.</p></details></main><footer>Service Margin · Field service tools</footer><script>
+const fields = [...document.querySelectorAll('input')];
+const currency = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2,minimumFractionDigits:0});
+function calculate(){
+ const [hours,rate,parts,travel,margin] = fields.map(field => field.valueAsNumber);
+ const cost = hours * rate + parts + travel;
+ const quote = cost / (1-margin/100);
+ const valid = fields.every(field=>field.value!=='' && field.validity.valid) && Number.isFinite(quote);
+ for(const [id,value] of Object.entries({quote,cost,profit:quote-cost})){
+ document.getElementById(id).textContent = valid ? currency.format(value) : '—';
+ }
+ document.getElementById('note').textContent = valid ? 'Before taxes · INR' : 'Enter a non-negative number in each field and a margin from 0 to 99.99%.';
+}
+fields.forEach(field=>field.addEventListener('input',calculate));
+calculate();
+</script></html>
