@@ -14,4 +14,4 @@ The calculator is informational and does not include taxes, payment processing, 
 
 ## Live site
 
-https://service-margin-rr.tinklingarbor12.chatgpt.site
+https://rahulrokade1496.github.io/cybertech
